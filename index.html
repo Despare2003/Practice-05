@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Валідація форми реєстрації</title>
+    <!-- Підключення стилів -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="form-container">
+        <h2>Реєстрація облікового запису</h2>
+        <p class="form-subtitle">Будь ласка, заповніть усі обов'язкові поля для створення профілю.</p>
+        
+        <form id="registrationForm" novalidate>
+            
+            <!-- 1. Ім'я користувача -->
+            <div class="form-group">
+                <label for="username">Ім'я користувача</label>
+                <input type="text" id="username" name="username" placeholder="Введіть ваше ім'я">
+                <span class="error" id="usernameError">Це поле є обов'язковим</span>
+            </div>
+
+            <!-- 2. Email -->
+            <div class="form-group">
+                <label for="email">Електронна пошта</label>
+                <input type="email" id="email" name="email" placeholder="example@domain.com">
+                <span class="error" id="emailError">Введіть коректну адресу (наприклад, user@mail.com)</span>
+            </div>
+
+            <!-- 3. Пароль -->
+            <div class="form-group">
+                <label for="password">Пароль</label>
+                <input type="password" id="password" name="password" placeholder="Мінімум 8 символів, цифра та велика літера">
+                <span class="error" id="passwordError">Пароль має містити від 8 символів, хоча б одну цифру та велику літеру</span>
+            </div>
+
+            <!-- 4. Підтвердження паролю -->
+            <div class="form-group">
+                <label for="confirmPassword">Підтвердження паролю</label>
+                <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Повторіть ваш пароль">
+                <span class="error" id="confirmPasswordError">Введені паролі не збігаються</span>
+            </div>
+
+            <!-- 5. Телефон -->
+            <div class="form-group">
+                <label for="phone">Номер телефону</label>
+                <input type="tel" id="phone" name="phone" placeholder="+380XXXXXXXXX або 0XXXXXXXXX">
+                <span class="error" id="phoneError">Введіть коректний номер (формат: 10 або 12 цифр)</span>
+            </div>
+
+            <!-- 6. Дата народження -->
+            <div class="form-group">
+                <label for="birthdate">Дата народження</label>
+                <input type="date" id="birthdate" name="birthdate">
+                <span class="error" id="birthdateError">Реєстрація дозволена лише особам від 18 років</span>
+            </div>
+
+            <!-- 7. Згода з умовами -->
+            <div class="form-group checkbox-group">
+                <input type="checkbox" id="agreement" name="agreement">
+                <label for="agreement">Я згоден з умовами використання та політикою конфіденційності</label>
+                <span class="error" id="agreementError">Необхідно прийняти умови для продовження</span>
+            </div>
+
+            <!-- Кнопка надсилання -->
+            <button type="submit" class="submit-btn">Зареєструватися</button>
+            
+            <!-- Повідомлення про успіх -->
+            <div class="success-message" id="successMessage">🎉 Реєстрація пройшла успішно! Ваші дані збережено.</div>
+        </form>
+    </div>
+
+    <!-- Підключення JavaScript скрипту -->
+    <script src="index.js"></script>
+</body>
+</html>
